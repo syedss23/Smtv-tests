@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Movies – SmTv Urdu</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="All movies in Urdu, English, Hindi, Arabic and Spanish - dubbed and subtitled. Watch free on SmTv Urdu.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0a0714;
+      --surface:  #130f22;
+      --surface2: #1b1533;
+      --border:   rgba(255,255,255,0.07);
+      --border2:  rgba(255,255,255,0.14);
+      --text:     #f2eff9;
+      --muted:    #5c5478;
+      --accent:   #6d63f2;
+      --accent2:  #a78bfa;
+      --gold:     #fbbf24;
+      --gold2:    #fde68a;
+      --radius:   13px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: calc(110px + env(safe-area-inset-bottom));
+    }
+
+    /* ══ BACKGROUND ══ */
+    .bg-layer { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .orb { position:absolute; border-radius:50%; filter:blur(110px); }
+    .orb-1 { width:480px; height:480px; background:#4f46e5; opacity:0.13; top:-160px; left:-140px;
+              animation: driftA 13s ease-in-out infinite; }
+    .orb-2 { width:360px; height:360px; background:#c026d3; opacity:0.08; bottom:-60px; right:-80px;
+              animation: driftB 15s ease-in-out infinite; }
+    .orb-3 { width:240px; height:240px; background:#fbbf24; opacity:0.035; top:38%; left:48%;
+              animation: driftC 17s ease-in-out infinite; }
+
+    @keyframes driftA {
+      0%,100%{ transform:translate(0,0) scale(1); }
+      40%    { transform:translate(44px,60px) scale(1.1); }
+      70%    { transform:translate(-22px,28px) scale(0.93); }
+    }
+    @keyframes driftB {
+      0%,100%{ transform:translate(0,0) scale(1); }
+      35%    { transform:translate(-48px,-38px) scale(1.12); }
+      68%    { transform:translate(24px,-18px) scale(0.91); }
+    }
+    @keyframes driftC {
+      0%,100%{ transform:translate(0,0); }
+      50%    { transform:translate(-38px,42px); }
+    }
+
+    .grid-bg {
+      position:fixed; inset:0; pointer-events:none; z-index:0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.012) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.012) 1px, transparent 1px);
+      background-size: 50px 50px;
+      animation: gridMove 28s linear infinite;
+    }
+    @keyframes gridMove {
+      from { background-position: 0 0; }
+      to   { background-position: 50px 50px; }
+    }
+
+    /* ══ PAGE ══ */
+    .page {
+      position:relative; z-index:1;
+      max-width:1100px; margin:0 auto;
+      padding: 26px 14px 16px;
+    }
+
+    /* ══ HEADER ══ */
+    .page-header {
+      text-align:center; margin-bottom:14px;
+      opacity:0;
+      animation: slideDown 0.7s 0.05s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+
+    .header-pill {
+      display:inline-flex; align-items:center; gap:7px;
+      background:rgba(109,99,242,0.10);
+      border:1px solid rgba(109,99,242,0.28);
+      border-radius:100px;
+      padding:4px 14px 4px 10px;
+      font-size:11px; font-weight:600;
+      letter-spacing:2px; text-transform:uppercase;
+      color:var(--accent2); margin-bottom:12px;
+    }
+    .live-dot {
+      width:6px; height:6px; border-radius:50%;
+      background:#4ade80;
+      animation:livePulse 2s ease infinite;
+    }
+
+    .page-title {
+      font-family:'Bebas Neue', sans-serif;
+      font-size: clamp(34px, 9vw, 54px);
+      letter-spacing:4px; line-height:1;
+      margin-bottom:6px;
+      background: linear-gradient(90deg, #f59e0b, var(--gold), var(--gold2), var(--gold), #f59e0b);
+      background-size:260% auto;
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+      animation: goldShimmer 3.5s 0.8s linear infinite;
+    }
+    .page-tagline {
+      font-size:13px; color:var(--muted); font-weight:400; letter-spacing:0.2px;
+    }
+
+    /* Filmstrip divider — cinematic touch */
+    .filmstrip {
+      display:flex; justify-content:center; gap:6px;
+      margin:16px auto 20px; max-width:280px;
+      opacity:0;
+      animation: fadeUp 0.6s 0.12s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+    .filmstrip::before, .filmstrip::after {
+      content:'';
+      flex:1; height:1px; align-self:center;
+      background:linear-gradient(90deg, transparent, rgba(109,99,242,0.4), transparent);
+    }
+    .filmstrip-holes { display:flex; gap:5px; }
+    .filmstrip-holes span {
+      width:5px; height:5px; border-radius:1.5px;
+      background:rgba(109,99,242,0.5);
+    }
+
+    /* ══ SEARCH BAR ══ */
+    .search-wrap {
+      margin-bottom:20px;
+      opacity:0;
+      animation: fadeUp 0.6s 0.18s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+
+    .search-box {
+      position:relative; max-width:480px; margin:0 auto;
+    }
+
+    .search-box svg.s-icon {
+      position:absolute; left:14px; top:50%; transform:translateY(-50%);
+      width:17px; height:17px;
+      fill:none; stroke:var(--muted);
+      stroke-width:2; stroke-linecap:round; stroke-linejoin:round;
+      pointer-events:none;
+      transition:stroke 0.2s;
+    }
+
+    .search-input {
+      width:100%;
+      padding:12px 40px 12px 42px;
+      background:var(--surface);
+      border:1px solid var(--border2);
+      border-radius:100px;
+      color:var(--text);
+      font-family:'Outfit', sans-serif;
+      font-size:14px; font-weight:500;
+      outline:none;
+      transition:border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .search-input::placeholder { color:var(--muted); }
+    .search-input:focus {
+      border-color:rgba(109,99,242,0.5);
+      background:var(--surface2);
+      box-shadow:0 0 0 3px rgba(109,99,242,0.12);
+    }
+    .search-input:focus + svg.s-icon { stroke:var(--accent2); }
+    .search-box:focus-within svg.s-icon { stroke:var(--accent2); }
+
+    .search-clear {
+      position:absolute; right:14px; top:50%; transform:translateY(-50%);
+      background:none; border:none; cursor:pointer;
+      color:var(--muted); font-size:18px; line-height:1;
+      display:none; padding:0;
+      transition:color 0.2s;
+    }
+    .search-clear:hover { color:var(--text); }
+    .search-clear.visible { display:block; }
+
+    /* ══ FILTER CONTROLS ══ */
+    .controls-wrap {
+      display:flex; flex-direction:column; align-items:center;
+      gap:12px; margin-bottom:22px;
+      opacity:0;
+      animation: fadeUp 0.6s 0.28s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+
+    .toggle-pill {
+      display:inline-flex;
+      background:var(--surface);
+      border:1px solid var(--border2);
+      border-radius:100px;
+      padding:4px;
+      gap:0;
+    }
+
+    .filter-btn {
+      border:none; border-radius:100px;
+      padding:11px 28px;
+      font-family:'Outfit', sans-serif;
+      font-size:14px; font-weight:600;
+      cursor:pointer;
+      background:transparent;
+      color:var(--muted);
+      transition:all 0.25s ease;
+      letter-spacing:0.3px;
+      white-space:nowrap;
+    }
+    .filter-btn:hover { color:var(--text); }
+    .filter-btn.active {
+      background:linear-gradient(135deg,#4338ca,#6d63f2);
+      color:#fff;
+      font-weight:700;
+      box-shadow:0 3px 16px rgba(109,99,242,0.42);
+    }
+
+    /* Language chips — now shown for both Dubbed & Subtitles */
+    .lang-bar {
+      display:flex; gap:7px; flex-wrap:wrap; justify-content:center;
+      max-width:420px;
+    }
+
+    .lang-btn {
+      border:1px solid var(--border2);
+      border-radius:100px;
+      padding:8px 17px;
+      font-family:'Outfit', sans-serif;
+      font-size:12.5px; font-weight:600;
+      cursor:pointer;
+      background:var(--surface);
+      color:var(--muted);
+      transition:all 0.2s ease;
+      letter-spacing:0.3px;
+    }
+    .lang-btn:hover { color:var(--text); border-color:rgba(255,255,255,0.24); }
+    .lang-btn.active {
+      background:linear-gradient(135deg,#d97706,var(--gold));
+      border-color:transparent; color:#1a0f00;
+      font-weight:700;
+      box-shadow:0 3px 14px rgba(251,191,36,0.38);
+    }
+
+    /* ══ MOVIE GRID ══ */
+    .series-grid {
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:13px;
+    }
+    @media(min-width:560px)  { .series-grid{grid-template-columns:repeat(3,1fr);} }
+    @media(min-width:820px)  { .series-grid{grid-template-columns:repeat(4,1fr);} }
+    @media(min-width:1060px) { .series-grid{grid-template-columns:repeat(5,1fr);} }
+
+    /* ══ MOVIE CARD ══ */
+    .series-card {
+      display:block; text-decoration:none;
+      border-radius:var(--radius); overflow:hidden;
+      background:var(--surface);
+      border:1px solid var(--border);
+      color:#fff; position:relative;
+      opacity:0; transform:translateY(22px);
+      transition:
+        transform 0.28s cubic-bezier(0.34,1.56,0.64,1),
+        box-shadow 0.28s ease,
+        border-color 0.22s ease;
+      will-change:transform;
+    }
+    .series-card.visible {
+      animation:cardPop 0.55s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+    .series-card:hover {
+      transform:translateY(-8px) scale(1.03);
+      box-shadow:0 22px 55px rgba(0,0,0,0.75), 0 0 0 1px rgba(109,99,242,0.32);
+      border-color:rgba(109,99,242,0.35);
+    }
+    .series-card:active { transform:scale(0.96); transition-duration:0.1s; }
+
+    /* Thumbnail */
+    .series-thumb {
+      width:100%; height:0; padding-bottom:56%;
+      position:relative; background:var(--surface2); overflow:hidden;
+    }
+    .series-thumb img {
+      position:absolute; inset:0;
+      width:100%; height:100%; object-fit:cover;
+      transition:transform 0.5s ease;
+    }
+    .series-card:hover .series-thumb img { transform:scale(1.09); }
+
+    .series-thumb::after {
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(to bottom, transparent 45%, rgba(10,7,20,0.86) 100%);
+      z-index:1;
+    }
+
+    .series-thumb::before {
+      content:''; position:absolute; inset:0; z-index:2;
+      border-radius:var(--radius) var(--radius) 0 0;
+      opacity:0;
+      background:radial-gradient(ellipse at 50% 0%, rgba(109,99,242,0.22) 0%, transparent 70%);
+      transition:opacity 0.3s ease;
+    }
+    .series-card:hover .series-thumb::before { opacity:1; }
+
+    /* Play button */
+    .play-btn {
+      position:absolute; inset:0; z-index:3;
+      display:flex; align-items:center; justify-content:center;
+      opacity:0;
+      transition:opacity 0.25s ease;
+    }
+    .play-btn-inner {
+      width:44px; height:44px;
+      border-radius:50%;
+      background:rgba(255,255,255,0.15);
+      backdrop-filter:blur(8px);
+      border:1.5px solid rgba(255,255,255,0.35);
+      display:flex; align-items:center; justify-content:center;
+      transition:transform 0.25s cubic-bezier(0.34,1.56,0.64,1), background 0.2s;
+    }
+    .play-btn-inner svg { width:18px; height:18px; fill:#fff; margin-left:2px; }
+    .series-card:hover .play-btn { opacity:1; }
+    .series-card:hover .play-btn-inner { transform:scale(1.12); background:rgba(109,99,242,0.35); }
+
+    /* Ticket-stub language badge */
+    .lang-badge {
+      position:absolute; top:8px; left:8px; z-index:4;
+      font-size:10px; font-weight:700;
+      letter-spacing:0.5px; text-transform:uppercase;
+      padding:3px 9px; border-radius:6px;
+      background:rgba(10,7,20,0.78);
+      border:1px dashed rgba(251,191,36,0.6);
+      color:var(--gold);
+      backdrop-filter:blur(4px);
+    }
+
+    /* Title */
+    .series-title {
+      padding:9px 11px 10px;
+      font-size:13px; font-weight:600;
+      line-height:1.35; text-align:center;
+      color:var(--text); letter-spacing:0.1px;
+    }
+
+    /* ══ SKELETON ══ */
+    .skeleton-grid {
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:13px;
+    }
+    @media(min-width:560px)  { .skeleton-grid{grid-template-columns:repeat(3,1fr);} }
+    @media(min-width:820px)  { .skeleton-grid{grid-template-columns:repeat(4,1fr);} }
+    @media(min-width:1060px) { .skeleton-grid{grid-template-columns:repeat(5,1fr);} }
+
+    .sk-card {
+      border-radius:var(--radius); overflow:hidden;
+      background:var(--surface); border:1px solid var(--border);
+    }
+    .sk-thumb {
+      width:100%; padding-bottom:56%;
+      background:linear-gradient(90deg, var(--surface) 25%, var(--surface2) 50%, var(--surface) 75%);
+      background-size:300% 100%;
+      animation:shimmerLoad 1.5s ease infinite;
+    }
+    .sk-label {
+      height:13px; margin:11px 14px 13px;
+      border-radius:6px;
+      background:linear-gradient(90deg, var(--surface) 25%, var(--surface2) 50%, var(--surface) 75%);
+      background-size:300% 100%;
+      animation:shimmerLoad 1.5s ease infinite;
+    }
+
+    /* ══ EMPTY / NO RESULTS ══ */
+    .state-box {
+      text-align:center; padding:60px 20px;
+      display:none;
+    }
+    .state-box.visible { display:block; }
+    .state-emoji { font-size:46px; margin-bottom:12px; }
+    .state-title {
+      font-family:'Bebas Neue',sans-serif;
+      font-size:22px; letter-spacing:2px;
+      color:var(--muted); margin-bottom:5px;
+    }
+    .state-desc { font-size:13px; color:var(--muted); }
+
+    /* ══ KEYFRAMES ══ */
+    @keyframes slideDown {
+      from { opacity:0; transform:translateY(-18px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(18px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    @keyframes cardPop {
+      from { opacity:0; transform:translateY(22px) scale(0.96); }
+      to   { opacity:1; transform:translateY(0) scale(1); }
+    }
+    @keyframes goldShimmer {
+      from { background-position:0% center; }
+      to   { background-position:260% center; }
+    }
+    @keyframes shimmerLoad {
+      from { background-position:200% 0; }
+      to   { background-position:-200% 0; }
+    }
+    @keyframes livePulse {
+      0%  { box-shadow:0 0 0 0   rgba(74,222,128,0.7); }
+      70% { box-shadow:0 0 0 8px rgba(74,222,128,0);   }
+      100%{ box-shadow:0 0 0 0   rgba(74,222,128,0);   }
+    }
+
+    @media(max-width:380px){
+      .series-title { font-size:12px; }
+      .filter-btn { font-size:13px; padding:10px 20px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="bg-layer">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="grid-bg"></div>
+
+  <div class="page">
+
+    <!-- Header -->
+    <div class="page-header">
+      <div class="header-pill">
+        <span class="live-dot"></span>
+        SmTv Urdu
+      </div>
+      <h1 class="page-title">Movies</h1>
+      <p class="page-tagline">Blockbuster movies, fully dubbed &amp; subtitled — watch free</p>
+    </div>
+
+    <div class="filmstrip">
+      <div class="filmstrip-holes"><span></span><span></span><span></span></div>
+    </div>
+
+    <!-- Search -->
+    <div class="search-wrap">
+      <div class="search-box">
+        <input
+          class="search-input"
+          id="searchInput"
+          type="search"
+          placeholder="Search movies..."
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <svg class="s-icon" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <button class="search-clear" id="searchClear" aria-label="Clear search">×</button>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="controls-wrap">
+      <div class="toggle-pill">
+        <button class="filter-btn active" id="dubbedBtn">🎙 Dubbed</button>
+        <button class="filter-btn" id="subBtn">📝 Subtitles</button>
+      </div>
+      <!-- Language chips — always visible, applies to whichever type is active -->
+      <div class="lang-bar" id="langBar">
+        <button class="lang-btn" data-lang="en">🇬🇧 English</button>
+        <button class="lang-btn" data-lang="hiur">🇮🇳🇵🇰 Hindi/Urdu</button>
+        <button class="lang-btn" data-lang="ar">🇸🇦 Arabic</button>
+        <button class="lang-btn" data-lang="sp">🇪🇸 Spanish</button>
+      </div>
+    </div>
+
+    <!-- Skeletons while loading -->
+    <div class="skeleton-grid" id="skeleton">
+      <div class="sk-card"><div class="sk-thumb"></div><div class="sk-label"></div></div>
+      <div class="sk-card"><div class="sk-thumb"></div><div class="sk-label"></div></div>
+      <div class="sk-card"><div class="sk-thumb"></div><div class="sk-label"></div></div>
+      <div class="sk-card"><div class="sk-thumb"></div><div class="sk-label"></div></div>
+      <div class="sk-card"><div class="sk-thumb"></div><div class="sk-label"></div></div>
+      <div class="sk-card"><div class="sk-thumb"></div><div class="sk-label"></div></div>
+    </div>
+
+    <!-- Movie grid -->
+    <div id="movies-list" class="series-grid" style="display:none;"></div>
+
+    <!-- Empty state -->
+    <div class="state-box" id="movies-empty">
+      <div class="state-emoji">🎬</div>
+      <div class="state-title">Nothing Found</div>
+      <div class="state-desc">Try a different search or filter.</div>
+    </div>
+
+  </div>
+
+  <div id="footer-placeholder"></div>
+
+  <script>
+  (async function(){
+    const grid       = document.getElementById('movies-list');
+    const skeleton   = document.getElementById('skeleton');
+    const empty      = document.getElementById('movies-empty');
+    const dubbedBtn  = document.getElementById('dubbedBtn');
+    const subBtn     = document.getElementById('subBtn');
+    const langBar    = document.getElementById('langBar');
+    const langBtns   = langBar.querySelectorAll('.lang-btn');
+    const searchInput= document.getElementById('searchInput');
+    const searchClear= document.getElementById('searchClear');
+
+    let allMovies    = [];
+    let currentType  = 'dubbed';
+    let currentLang  = localStorage.getItem('smtv_movie_lang') || 'en';
+    let searchQuery  = '';
+
+    // mark saved/default language chip active on load
+    langBtns.forEach(b => b.classList.toggle('active', b.dataset.lang === currentLang));
+
+    try {
+      const res = await fetch('movies.json');
+      if (!res.ok) throw new Error('Failed');
+      allMovies = await res.json();
+    } catch(e) {
+      skeleton.style.display = 'none';
+      grid.style.display = 'none';
+      empty.classList.add('visible');
+      empty.querySelector('.state-desc').textContent = 'Could not load movies. Please try again.';
+      console.error(e);
+      return;
+    }
+
+    skeleton.style.display = 'none';
+    grid.style.display = 'grid';
+
+    function langMatches(subLang, lang) {
+      if (lang === 'hiur') return subLang === 'hi' || subLang === 'ur';
+      return subLang === lang;
+    }
+
+    function langLabel(lang) {
+      if (lang === 'hiur') return 'HI/UR';
+      return (lang || '').toUpperCase();
+    }
+
+    function render() {
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = allMovies.filter(m => {
+        const typeMatch = m.track === currentType;
+        if (!typeMatch) return false;
+        if (!langMatches(m.subLang, currentLang)) return false;
+        if (q) return (m.title || '').toLowerCase().includes(q);
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        grid.style.display = 'none';
+        empty.classList.add('visible');
+        return;
+      }
+
+      empty.classList.remove('visible');
+      grid.style.display = 'grid';
+
+      const cardHtml = (m, i) => {
+        const badge = `<span class="lang-badge">${langLabel(m.subLang)}</span>`;
+        return `
+        <a class="series-card"
+           href="movie.html?movie=${encodeURIComponent(m.slug)}"
+           style="animation-delay:${Math.min(i*0.04,0.55)}s">
+          <div class="series-thumb">
+            <img src="${m.poster}" alt="${m.title}" loading="lazy">
+            ${badge}
+            <div class="play-btn">
+              <div class="play-btn-inner">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="series-title">${m.title}</div>
+        </a>`;
+      };
+
+      grid.innerHTML = filtered.map((m, i) => cardHtml(m, i)).join('');
+
+      const cards = [...grid.querySelectorAll('.series-card')];
+
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(e => {
+            if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+          });
+        }, { threshold:0.06, rootMargin:'0px 0px -10px 0px' });
+        cards.forEach(c => io.observe(c));
+      } else {
+        cards.forEach(c => c.classList.add('visible'));
+      }
+    }
+
+    render();
+
+    dubbedBtn.onclick = () => {
+      currentType = 'dubbed';
+      dubbedBtn.classList.add('active');
+      subBtn.classList.remove('active');
+      render();
+    };
+
+    subBtn.onclick = () => {
+      currentType = 'sub';
+      subBtn.classList.add('active');
+      dubbedBtn.classList.remove('active');
+      render();
+    };
+
+    langBtns.forEach(b => {
+      b.onclick = () => {
+        langBtns.forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        currentLang = b.dataset.lang;
+        localStorage.setItem('smtv_movie_lang', currentLang);
+        render();
+      };
+    });
+
+    let searchTimer;
+    searchInput.addEventListener('input', () => {
+      searchQuery = searchInput.value;
+      searchClear.classList.toggle('visible', searchQuery.length > 0);
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(render, 180);
+    });
+
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      searchQuery = '';
+      searchClear.classList.remove('visible');
+      searchInput.focus();
+      render();
+    });
+
+  })();
+  </script>
+
+  <script>
+  (async function loadFooterRobust(){
+    const candidates = [
+      '/includes/footer.html','includes/footer.html',
+      './includes/footer.html','/footer.html','footer.html'
+    ];
+    const placeholder = document.getElementById('footer-placeholder');
+
+    function initNav(html) {
+      try {
+        placeholder.innerHTML = html;
+        try {
+          const curPad = parseInt(getComputedStyle(document.body).paddingBottom)||0;
+          if(curPad<96) document.body.style.paddingBottom='calc(96px + env(safe-area-inset-bottom))';
+        } catch(e){}
+        const nav = placeholder.querySelector('#smtv-bottom-nav')||placeholder.querySelector('.smtv-bottom-nav');
+        if(!nav) return;
+        const items = Array.from(nav.querySelectorAll('.nav-item'));
+        items.forEach(i=>i.classList.remove('active'));
+        let mi = items.find(i=>((i.dataset&&(i.dataset.name||'').toLowerCase())==='movies'));
+        if(!mi) mi=items.find(i=>(i.getAttribute('href')||'').toLowerCase().includes('movies'));
+        if(mi) mi.classList.add('active');
+        items.forEach(a=>{
+          if(a._smtvInit) return; a._smtvInit=true;
+          a.addEventListener('click',function(e){
+            try{e.preventDefault&&e.preventDefault();}catch(err){}
+            items.forEach(i=>i.classList.remove('active'));
+            this.classList.add('active');
+            try{localStorage.setItem('smtv_last_nav',this.dataset.name||this.getAttribute('href'));}catch(e){}
+            const href=this.getAttribute('href');
+            if(href) location.assign(href);
+          },{passive:false});
+        });
+      } catch(e){console.warn('initNav error',e);}
+    }
+
+    for(const cand of candidates){
+      try{
+        const res=await fetch(cand,{cache:'no-cache'});
+        if(!res.ok) continue;
+        const text=await res.text();
+        initNav(text); return;
+      } catch(e){continue;}
+    }
+  })();
+  </script>
+
+</body>
+</html>
