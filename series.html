@@ -229,28 +229,6 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;}
 .adblock-frame-wrap{margin-bottom:14px;}
 
 /* ═══════════════════════════════════════
-   WHATSAPP POPUP
-═══════════════════════════════════════ */
-#wa-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);z-index:99998;}
-#wa-backdrop.open{display:block;animation:fadeIn .3s ease both;}
-#whatsappPopup{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(330px,calc(100vw - 28px));z-index:99999;border-radius:20px;}
-#whatsappPopup.open{display:block;animation:popIn .4s cubic-bezier(.22,.8,.2,1) both;}
-#whatsappPopup.closing{animation:popOut .26s cubic-bezier(.22,.8,.2,1) both;}
-.wa-inner{background:linear-gradient(160deg,#101a2c,#0c1320);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:20px 18px 18px;position:relative;overflow:hidden;}
-.wa-inner::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#25d366,#1de8ff,#25d366);background-size:400px 2px;animation:shine 2s linear infinite;}
-.wa-top{display:flex;align-items:center;gap:11px;margin-bottom:11px;}
-.wa-logo{width:42px;height:42px;border-radius:11px;flex-shrink:0;}
-.wa-title{font-size:.95rem;font-weight:900;color:#fff;line-height:1.2;}
-.wa-body{font-size:.83rem;color:#8fa8c4;line-height:1.6;margin-bottom:14px;}
-.wa-body strong{color:#e2ecf8;}
-.wa-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px 16px;border-radius:12px;background:linear-gradient(135deg,#25d366,#1aaa50);color:#fff;font-weight:800;font-size:.9rem;text-decoration:none;box-shadow:0 7px 20px rgba(37,211,102,.28);transition:transform .2s,box-shadow .2s;}
-.wa-btn:hover{transform:translateY(-2px);box-shadow:0 11px 26px rgba(37,211,102,.38);}
-.wa-dismiss{display:block;width:fit-content;margin:10px auto 0;padding:6px 12px;background:none;border:none;color:#607890;font-size:.8rem;font-weight:700;cursor:pointer;transition:color .2s;border-radius:6px;}
-.wa-dismiss:hover{color:#ff7090;}
-
-@media(max-width:600px){body{padding-bottom:calc(114px + env(safe-area-inset-bottom));}}
-
-/* ═══════════════════════════════════════
    TV ARROWS (only active when html has .smtv-tv)
 ═══════════════════════════════════════ */
 .smtv-tv .smtv-tv-rowhold{position:relative;}
