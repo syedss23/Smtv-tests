@@ -1,0 +1,101 @@
+[
+  {
+    "slug": "saruhan-en-sub",
+    "movieId": "saruhan",
+    "title": "Saruhan (English Subtitles)",
+    "poster": "https://i.ibb.co/v4QGFvzg/saruhan.webp",
+    "desc": "Saruhan is a historical detective thriller directed by Emre Konuk. The story centers on themes of justice, political conspiracy, and administrative corruption in the early 17th-century Ottoman Empire.",
+    "track": "sub",
+    "subLang": "en"
+  },
+  {
+    "slug": "saruhan-hi-dub",
+    "movieId": "saruhan",
+    "title": "Saruhan (Hindi Dubbed)",
+    "poster": "https://i.ibb.co/zHfRfy90/Copy-of-Episode-38-20260902-150733-0000.jpg",
+    "desc": "Saruhan is a historical detective thriller directed by Emre Konuk. The story centers on themes of justice, political conspiracy, and administrative corruption in the early 17th-century Ottoman Empire.",
+    "track": "dubbed",
+    "subLang": "hi"
+  },
+  {
+    "slug": "saruhan-en-dub",
+    "movieId": "saruhan",
+    "title": "Saruhan (English Dubbed)",
+    "poster": "https://i.ibb.co/Z6G1hzRk/Copy-of-Episode-38-20260902-153358-0000.jpg",
+    "desc": "Saruhan is a historical detective thriller directed by Emre Konuk. The story centers on themes of justice, political conspiracy, and administrative corruption in the early 17th-century Ottoman Empire.",
+    "track": "dubbed",
+    "subLang": "en"
+  },
+  {
+    "slug": "saruhan-ur-sub",
+    "movieId": "saruhan",
+    "title": "Saruhan (Urdu Subtitles)",
+    "poster": "https://i.ibb.co/v4QGFvzg/saruhan.webp",
+    "desc": "Saruhan is a historical detective thriller directed by Emre Konuk. The story centers on themes of justice, political conspiracy, and administrative corruption in the early 17th-century Ottoman Empire.",
+    "track": "sub",
+    "subLang": "ur"
+  },
+  {
+    "slug": "saruhan-ar-sub",
+    "movieId": "saruhan",
+    "title": "Saruhan (Arabic Subtitles)",
+    "poster": "https://i.ibb.co/v4QGFvzg/saruhan.webp",
+    "desc": "Saruhan is a historical detective thriller directed by Emre Konuk. The story centers on themes of justice, political conspiracy, and administrative corruption in the early 17th-century Ottoman Empire.",
+    "track": "sub",
+    "subLang": "ar"
+  },
+  {
+    "slug": "saruhan-sp-sub",
+    "movieId": "saruhan",
+    "title": "Saruhan (Spanish Subtitles)",
+    "poster": "https://i.ibb.co/v4QGFvzg/saruhan.webp",
+    "desc": "Saruhan is a historical detective thriller directed by Emre Konuk. The story centers on themes of justice, political conspiracy, and administrative corruption in the early 17th-century Ottoman Empire.",
+    "track": "sub",
+    "subLang": "sp"
+  },
+  {
+    "slug": "heaven-en-dub",
+    "movieId": "heaven",
+    "title": "Kingdom Of Heaven (English Dubbed)",
+    "poster": "https://i.ibb.co/CpCb6898/file-00000000864c81fa89f495dc05542409.png",
+    "desc": "Balian of Ibelin travels to Jerusalem during the Crusades of the 12th century, and there he finds himself as the defender of the city and its people.",
+    "track": "dubbed",
+    "subLang": "en"
+  },
+  {
+    "slug": "heaven-hi-dub",
+    "movieId": "heaven",
+    "title": "Kingdom Of Heaven (ur/hi Dubbed)",
+    "poster": "https://i.ibb.co/CpCb6898/file-00000000864c81fa89f495dc05542409.png",
+    "desc": "Balian of Ibelin travels to Jerusalem during the Crusades of the 12th century, and there he finds himself as the defender of the city and its people.",
+    "track": "dubbed",
+    "subLang": "hi"
+  },
+  {
+    "slug": "fetih-hi-dub",
+    "movieId": "fetih",
+    "title": "Mehmet The Conqueror 1453 (ur/hi Dubbed)",
+    "poster": "https://i.ibb.co/jvnBV820/file-00000000e2f481f4845010ffcb9d7274.png",
+    "desc": "After the death of his father Murat II, Mehmet II ascends to the Ottoman throne. After braving internal and external enemies, he decides to complete what he was destined to do - conquer Constantinople.",
+    "track": "dubbed",
+    "subLang": "hi"
+  },
+  {
+    "slug": "fetih-en-dub",
+    "movieId": "fetih",
+    "title": "Mehmet The Conqueror 1453 (English Dubbed)",
+    "poster": "https://i.ibb.co/p64HFf9R/file-00000000dc4881f48e9a758765c7f85d.png",
+    "desc": "After the death of his father Murat II, Mehmet II ascends to the Ottoman throne. After braving internal and external enemies, he decides to complete what he was destined to do - conquer Constantinople.",
+    "track": "dubbed",
+    "subLang": "en"
+  },
+  {
+    "slug": "fetih-ar-dub",
+    "movieId": "fetih",
+    "title": "Mehmet The Conqueror 1453 (Arabic Dubbed)",
+    "poster": "https://i.ibb.co/PsYtMZ0w/file-00000000644c82468de856f280e9fd42.png",
+    "desc": "After the death of his father Murat II, Mehmet II ascends to the Ottoman throne. After braving internal and external enemies, he decides to complete what he was destined to do - conquer Constantinople.",
+    "track": "dubbed",
+    "subLang": "ar"
+  }
+]
