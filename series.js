@@ -242,32 +242,6 @@
 
       document.title = `${meta.title} – SmTv Urdu`;
 
-      const premiumMsg = `
-  <div class="premium-channel-message">
-    <div class="pcm-inner">
-
-      <div class="pcm-content">
-        <div class="pcm-headline">
-          👑 <span class="gold-word">SMTV VIP Membership</span>
-        </div>
-
-        <div class="pcm-features">
-          <span class="pcm-feature pcm-feature-gold">⚡ No Ads</span>
-          <span class="pcm-feature pcm-feature-cyan">⬇ Fast Download</span>
-          <span class="pcm-feature pcm-feature-green">🔓 Early Access</span>
-          <span class="pcm-feature pcm-feature-gold">🎬 HD Quality</span>
-        </div>
-      </div>
-
-      <div class="pcm-cta-wrap">
-        <a href="/premium.html" class="pcm-cta-btn">
-          Become VIP
-        </a>
-      </div>
-
-    </div>
-  </div>
-`;
 
       detailsEl.innerHTML = `
         <section class="pro-series-header-pro">
@@ -448,7 +422,7 @@ return `
               <div class="pro-video-frame-wrap">${HOWTO_PROCESS_2}</div>
             </div>
           `;
-          wrap.innerHTML = `<div class="pro-episodes-row-pro" role="list">${cardsHtml}</div>` + tutorialBlock;
+          wrap.innerHTML = `<div class="pro-episodes-row-pro" role="list">${cardsHtml}</div>`;
 
           // ADBLOCKER VIDEO TOGGLE
           const adblockBtn = wrap.querySelector('#adblockGuideBtn');
