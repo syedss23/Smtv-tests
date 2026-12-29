@@ -1,566 +1,472 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2694985997677992"
+     crossorigin="anonymous"></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="cc743e97-565d-486e-b36f-847db0909cd9"></script>
   <meta charset="UTF-8">
+
+  <!-- SPLASH: show only once per session (skip if already shown) -->
+  <script>
+    try {
+      if (sessionStorage.getItem('smtvSplashShown')) {
+        document.documentElement.classList.add('skip-splash');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    .skip-splash #splash { display: none !important; }
+  </style>
+
   <title>SmTv Urdu - Watch Turkish Series in Urdu | SMTV Urdu</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="SmTv Urdu: Watch Turkish historical series, Islamic serials, and new releases (like Salahuddin Ayyubi Season 2 and Mehmet Fatih Season 2) in Urdu language.">
-  <meta name="theme-color" content="#0d171f">
-  <!-- Open Graph -->
+  <meta name="description" content="SmTv Urdu: Watch Turkish historical series, Islamic serials, and new releases in Urdu language.">
+  <meta name="theme-color" content="#030712">
   <meta property="og:title" content="SmTv Urdu">
   <meta property="og:site_name" content="SmTv Urdu">
-  <meta property="og:description" content="Watch Urdu dubbed Turkish Series, Islamic serials & new Turkish drama releases. Join SmTv Urdu for all episodes with Urdu subtitles.">
+  <meta property="og:description" content="Watch Urdu dubbed Turkish Series, Islamic serials & new Turkish drama releases.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://smtvurdu.site/assets/posters/smtv_promo.jpg">
   <meta property="og:url" content="https://smtvurdu.site">
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="manifest" href="/manifest.json">
   <link rel="canonical" href="https://smtvurdu.site/">
-  <!-- JSON-LD -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "SmTv Urdu",
-    "url": "https://smtvurdu.site",
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": "https://smtvurdu.site/?s={search_term_string}",
-      "query-input": "required name=search_term_string"
-    }
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "SmTv Urdu",
-    "url": "https://smtvurdu.site",
-    "logo": "https://smtvurdu.site/assets/logo.png"
-  }
-  </script>
-  <!-- Google tag (gtag.js) -->
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"SmTv Urdu","url":"https://smtvurdu.site","potentialAction":{"@type":"SearchAction","target":"https://smtvurdu.site/?s={search_term_string}","query-input":"required name=search_term_string"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"SmTv Urdu","url":"https://smtvurdu.site","logo":"https://smtvurdu.site/assets/logo.png"}</script>
+
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-WM3KEDD127"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-WM3KEDD127');
-  </script>
-  <!-- Fonts & Styles -->
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-WM3KEDD127');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@400;500;600;700&family=Bebas+Neue&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
+
   <style>
-    html { scroll-behavior: smooth; }
+    :root {
+      --void:#030712; --card:#0d1b2e; --gold:#d4a827; --gold-lt:#f0c84a;
+      --blue:#1a8fff; --blue-lt:#4db3ff; --cyan:#06b6d4; --red:#dc2626;
+      --white:#f8f4ee; --muted:#64748b;
+      --ff-d:'Playfair Display',serif; --ff-b:'DM Sans',sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;background:var(--void)}
+    body{font-family:var(--ff-b);background:var(--void);color:var(--white);min-height:100vh;overflow-x:hidden;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+    .card{display:block;text-decoration:none;border-radius:10px;overflow:hidden;background:var(--card);border:1px solid rgba(255,255,255,.06);transition:transform .25s ease,box-shadow .25s ease}
+    .card img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:4/3!important;object-fit:cover!important;object-position:center center!important}
+    .card .title{font-size:.88rem;font-weight:600;color:var(--white);padding:5px 7px 7px;line-height:1.3;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .card:active{transform:scale(.96)}
+    #sb-backdrop{position:fixed;inset:0;z-index:900;background:rgba(3,7,18,.72);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .3s}
+    #sb-backdrop.open{opacity:1;pointer-events:all}
+    #sidebar{position:fixed;top:0;left:0;bottom:0;width:min(300px,86vw);z-index:1000;background:linear-gradient(160deg,#091624,#050d18);border-right:1px solid rgba(26,143,255,.3);transform:translateX(-100%);transition:transform .36s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;box-shadow:6px 0 40px rgba(0,0,0,.7);overflow-y:auto}
+    #sidebar.open{transform:translateX(0)}
+    .sb-head{display:flex;align-items:center;justify-content:space-between;padding:22px 18px 16px;border-bottom:1px solid rgba(26,143,255,.12);background:rgba(26,143,255,.04)}
+    .sb-logo{font-family:var(--ff-d);font-size:1.4rem;font-weight:800;background:linear-gradient(90deg,var(--gold),var(--gold-lt));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .sb-close{background:rgba(26,143,255,.1);border:1px solid rgba(26,143,255,.4);color:var(--blue-lt);font-size:1.2rem;width:34px;height:34px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,transform .3s}
+    .sb-close:hover{background:rgba(26,143,255,.22);transform:rotate(90deg)}
+    .sb-nav{padding:14px 12px;display:flex;flex-direction:column;gap:7px}
+    .sb-btn{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:10px;text-decoration:none;font-size:.93rem;font-weight:600;color:var(--white);background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);transition:background .2s,border-color .2s;cursor:pointer;transform:translateX(-28px);opacity:0}
+    .sb-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.95rem;background:rgba(26,143,255,.1);flex-shrink:0}
+    .sb-btn:hover{background:rgba(26,143,255,.1);border-color:rgba(26,143,255,.4)}
+    .sb-btn.tg{border-color:rgba(41,182,246,.2)}.sb-btn.tg .sb-icon{background:rgba(41,182,246,.12)}.sb-btn.tg:hover{background:rgba(41,182,246,.1)}
+    .sb-btn.wa{border-color:rgba(37,211,102,.2)}.sb-btn.wa .sb-icon{background:rgba(37,211,102,.12)}.sb-btn.wa:hover{background:rgba(37,211,102,.1)}
+    #sidebar.open .sb-btn{animation:sbIn .4s cubic-bezier(.22,1,.36,1) forwards}
+    #sidebar.open .sb-btn:nth-child(1){animation-delay:.04s}#sidebar.open .sb-btn:nth-child(2){animation-delay:.09s}#sidebar.open .sb-btn:nth-child(3){animation-delay:.14s}#sidebar.open .sb-btn:nth-child(4){animation-delay:.19s}#sidebar.open .sb-btn:nth-child(5){animation-delay:.24s}
+    @keyframes sbIn{to{transform:translateX(0);opacity:1}}
+    #site-header{position:sticky;top:0;z-index:800;display:flex;align-items:center;gap:8px;padding:0 12px;height:54px;background:rgba(3,7,18,.94);backdrop-filter:blur(18px);border-bottom:1px solid rgba(26,143,255,.15);box-shadow:0 2px 20px rgba(0,0,0,.55)}
+    .hdr-hamburger{background:none;border:none;color:var(--white);font-size:1.25rem;cursor:pointer;padding:6px 8px;border-radius:8px;transition:background .2s;flex-shrink:0}
+    .hdr-hamburger:hover{background:rgba(255,255,255,.08)}
+    .hdr-title{font-family:var(--ff-d);font-size:1.25rem;font-weight:800;background:linear-gradient(90deg,var(--gold),var(--gold-lt),#fff8dc,var(--gold));background-size:250%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimTitle 5s linear infinite;flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    @keyframes shimTitle{0%{background-position:0%}100%{background-position:250%}}
+    .hdr-search-btn{background:rgba(26,143,255,.08);border:1px solid rgba(26,143,255,.25);color:var(--white);cursor:pointer;padding:7px 9px;border-radius:8px;display:flex;align-items:center;flex-shrink:0;transition:background .2s,transform .2s,box-shadow .2s}
+    .hdr-search-btn:hover{background:rgba(26,143,255,.2);box-shadow:0 0 18px rgba(26,143,255,.4);transform:scale(1.08)}
+    .hdr-premium{display:flex;align-items:center;gap:4px;padding:5px 11px;background:linear-gradient(90deg,var(--gold),var(--gold-lt));color:#0a0d14;font-size:.74rem;font-weight:700;border-radius:20px;text-decoration:none;white-space:nowrap;flex-shrink:0;animation:premPulse 2.5s ease-in-out infinite}
+    @keyframes premPulse{0%,100%{box-shadow:0 0 8px rgba(212,168,39,.4)}50%{box-shadow:0 0 24px rgba(212,168,39,.82),0 0 44px rgba(212,168,39,.2)}}
+    #sponsor-banner{margin:10px 12px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(212,168,39,.1),rgba(240,200,74,.05));border:1px solid rgba(212,168,39,.4);display:flex;align-items:center;gap:12px;position:relative;overflow:hidden;animation:snBannerIn .6s cubic-bezier(.22,1,.36,1) both}
+@keyframes snBannerIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+#sponsor-banner::after{content:'';position:absolute;top:0;left:-130%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(212,168,39,.15),transparent);animation:spnShim 3s ease-in-out infinite}
+@keyframes spnShim{0%{left:-130%}100%{left:210%}}
+.spn-logo-wrap{position:relative;width:44px;height:44px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.spn-logo-ring{position:absolute;inset:-4px;border-radius:50%;border:1.5px dashed rgba(212,168,39,.5);animation:spnSpin 8s linear infinite}
+@keyframes spnSpin{to{transform:rotate(360deg)}}
+.spn-logo{width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:0 0 14px rgba(212,168,39,.5);position:relative;z-index:1}
+.spn-info{flex:1;min-width:0}
+.spn-label{font-size:.64rem;font-weight:700;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;display:block}
+.spn-name{font-size:.9rem;font-weight:700;color:var(--white);line-height:1.3}
+.spn-btn{padding:7px 15px;background:linear-gradient(90deg,var(--gold),var(--gold-lt));color:#0a0d14;font-size:.78rem;font-weight:800;border-radius:20px;text-decoration:none;white-space:nowrap;flex-shrink:0;position:relative;z-index:1;transition:box-shadow .2s,transform .2s;animation:spnBtnPulse 2.4s ease-in-out infinite}
+@keyframes spnBtnPulse{0%,100%{box-shadow:0 0 6px rgba(212,168,39,.35)}50%{box-shadow:0 0 18px rgba(212,168,39,.75)}}
+.spn-btn:hover{transform:translateY(-1px);box-shadow:0 4px 18px rgba(212,168,39,.6)}
+    #hero{position:relative;width:100%;height:56vw;min-height:240px;max-height:420px;overflow:hidden;background:#050d18;touch-action:pan-y}
+    .hero-slide{position:absolute;inset:0;opacity:0;transition:opacity .85s ease;pointer-events:none}
+    .hero-slide.active{opacity:1;pointer-events:all}
+    .hero-bg{position:absolute;inset:-15%;background-size:cover;background-position:center;filter:blur(22px) brightness(0.3) saturate(1.4);animation:kenBurns 9s ease-in-out infinite alternate}
+    @keyframes kenBurns{from{transform:scale(1.08)}to{transform:scale(1.2) translateY(-3%)}}
+    .hero-cover{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:block;z-index:1}
+    .hero-vignette{position:absolute;inset:0;z-index:2;background:linear-gradient(to bottom,rgba(3,7,18,.08) 0%,rgba(3,7,18,.00) 18%,rgba(3,7,18,.00) 42%,rgba(3,7,18,.55) 65%,rgba(3,7,18,.92) 100%)}
+    .hero-new-badge{position:absolute;top:12px;left:12px;z-index:4;display:flex;align-items:center;gap:5px;background:var(--red);color:#fff;font-size:.68rem;font-weight:700;padding:4px 10px;border-radius:6px;letter-spacing:.06em;text-transform:uppercase}
+    .hero-new-badge::before{content:'●';animation:blink 1.1s ease-in-out infinite}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:.22}}
+    .hero-content{position:absolute;bottom:14px;left:0;right:0;z-index:4;padding:0 14px}
+    .hero-series-name{font-size:.72rem;font-weight:600;color:var(--blue-lt);letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+    .hero-ep-title{font-family:var(--ff-d);font-size:clamp(.95rem,4vw,1.4rem);font-weight:700;color:var(--white);line-height:1.25;text-shadow:0 2px 12px rgba(0,0,0,.9);margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .hero-watch-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 22px;background:linear-gradient(90deg,var(--gold),var(--gold-lt));color:#0a0d14;font-size:.85rem;font-weight:700;border-radius:8px;text-decoration:none;border:none;cursor:pointer;box-shadow:0 2px 14px rgba(212,168,39,.44);transition:box-shadow .2s,transform .2s}
+    .hero-watch-btn:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(212,168,39,.65)}
+    #hero-dots{display:flex;justify-content:center;gap:6px;padding:8px 0 2px}
+    .hero-dot{height:5px;border-radius:3px;width:6px;background:rgba(26,143,255,.28);border:none;cursor:pointer;padding:0;transition:background .3s,width .3s}
+    .hero-dot.active{background:var(--blue);width:18px}
+    .section-label{font-size:.68rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);padding:16px 14px 8px;display:flex;align-items:center;gap:8px}
+    .section-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(212,168,39,.42),transparent)}
+    #schedule-wrap{padding:0 12px;display:flex;flex-direction:column;gap:8px}
+    .sched-card{display:flex;align-items:center;gap:12px;padding:11px 13px;background:linear-gradient(135deg,var(--card),rgba(26,143,255,.04));border-radius:12px;border:1px solid rgba(26,143,255,.12);border-left:3px solid var(--gold);position:relative;overflow:hidden;animation:slideInLeft .45s cubic-bezier(.22,1,.36,1) both}
+    .sched-card.is-live{border-left-color:var(--red)}.sched-card:hover{box-shadow:0 4px 20px rgba(26,143,255,.15)}
+    @keyframes slideInLeft{from{transform:translateX(-32px);opacity:0}to{transform:translateX(0);opacity:1}}
+    .sched-card:nth-child(1){animation-delay:.05s}.sched-card:nth-child(2){animation-delay:.12s}.sched-card:nth-child(3){animation-delay:.19s}
+    .sched-thumb{width:48px;height:48px;object-fit:cover;border-radius:8px;flex-shrink:0;border:1px solid rgba(255,255,255,.08)}
+    .sched-info{flex:1;min-width:0}.sched-title{font-size:.9rem;font-weight:700;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .sched-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px}
+    .sched-day{font-size:.74rem;font-weight:600;color:var(--gold)}.sched-dot{color:var(--muted);font-size:.55rem}.sched-type{font-size:.74rem;font-weight:600;color:var(--cyan)}
+    .sched-live{font-size:.63rem;font-weight:700;letter-spacing:.06em;background:var(--red);color:#fff;padding:2px 6px;border-radius:4px;animation:blink 1s ease-in-out infinite}
+    .sched-countdown{font-size:.7rem;color:rgba(212,168,39,.85);margin-top:2px;font-weight:500}
+    #rec-scroll{display:flex;gap:10px;padding:2px 12px 12px;overflow-x:auto;scrollbar-width:none}
+    #rec-scroll::-webkit-scrollbar{display:none}
+    #rec-scroll .card{flex:0 0 48%;width:48%;min-width:48%}
+    .filter-bar{padding:4px 12px 0}.filter-bar .primary{display:flex;gap:8px}
+    .pill{display:inline-flex;align-items:center;gap:5px;padding:7px 15px;border-radius:22px;font-family:var(--ff-b);font-size:.82rem;font-weight:600;cursor:pointer;border:none;outline:none;transition:all .25s ease;white-space:nowrap}
+    .filter-bar .primary .pill{background:rgba(26,143,255,.08);border:1.5px solid rgba(26,143,255,.28);color:rgba(255,255,255,.62)}
+    .filter-bar .primary .pill.active{background:linear-gradient(135deg,rgba(26,143,255,.38),rgba(26,143,255,.18));border-color:rgba(26,143,255,.72);color:#fff;box-shadow:0 0 18px rgba(26,143,255,.35),inset 0 1px 0 rgba(255,255,255,.15)}
+    .filter-bar .primary .pill:not(.active):hover{background:rgba(26,143,255,.15);border-color:rgba(26,143,255,.44);color:var(--white)}
+    .filter-bar .secondary{display:flex;gap:6px;flex-wrap:wrap;padding:0;max-height:0;overflow:hidden;transition:max-height .36s ease,padding .36s ease}
+    .filter-bar .secondary.visible{max-height:130px;padding:8px 0 8px}
+    .filter-bar .secondary .pill{background:rgba(212,168,39,.07);border:1.5px solid rgba(212,168,39,.26);color:rgba(255,255,255,.58);padding:6px 12px;font-size:.8rem}
+    .filter-bar .secondary .pill.active{background:linear-gradient(135deg,rgba(212,168,39,.36),rgba(240,200,74,.18));border-color:rgba(212,168,39,.72);color:var(--gold-lt);box-shadow:0 0 14px rgba(212,168,39,.3),inset 0 1px 0 rgba(255,255,255,.12)}
+    .filter-bar .secondary .pill:not(.active):hover{background:rgba(212,168,39,.14);border-color:rgba(212,168,39,.44);color:var(--white)}
+    #series-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:4px 12px 24px}
+    .skeleton{border-radius:10px;aspect-ratio:2/3;background:linear-gradient(90deg,var(--card) 25%,#1a2d45 50%,var(--card) 75%);background-size:300%;animation:skelShim 1.6s ease-in-out infinite}
+    @keyframes skelShim{0%{background-position:200% 0}100%{background-position:-200% 0}}
+    .card-anim{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease}
+    .card-anim.visible{opacity:1;transform:translateY(0)}
+    #search-overlay{position:fixed;inset:0;z-index:1100;background:rgba(3,7,18,.97);backdrop-filter:blur(22px);display:flex;flex-direction:column;transform:translateY(-100%);transition:transform .36s cubic-bezier(.22,1,.36,1)}
+    #search-overlay.open{transform:translateY(0)}
+    .srch-top{display:flex;align-items:center;gap:10px;padding:12px 14px 10px;border-bottom:1px solid rgba(26,143,255,.15);background:rgba(26,143,255,.04)}
+    .srch-input-wrap{flex:1;display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid rgba(26,143,255,.4);border-radius:24px;padding:9px 13px}
+    .srch-input-wrap svg{color:var(--blue-lt);flex-shrink:0}
+    #srch-input{flex:1;background:none;border:none;color:var(--white);font-family:var(--ff-b);font-size:1rem;outline:none}
+    #srch-input::placeholder{color:var(--muted)}
+    #srch-clear{background:none;border:none;color:var(--muted);cursor:pointer;font-size:.95rem;padding:0 2px;transition:color .2s;display:none}
+    #srch-clear.visible{display:block}#srch-clear:hover{color:var(--white)}
+    #srch-cancel{background:none;border:none;color:var(--gold);font-size:.9rem;font-weight:600;cursor:pointer;white-space:nowrap;padding:4px 2px;font-family:var(--ff-b)}
+    #srch-status{padding:10px 14px 4px;font-size:.8rem;color:var(--muted)}
+    #srch-results{position:absolute;top:60px;left:0;right:0;bottom:0;overflow-y:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:6px 12px 24px;align-content:start}
+    .srch-card{display:block;text-decoration:none;border-radius:10px;overflow:hidden;background:var(--card);border:1px solid rgba(255,255,255,.06);transition:transform .25s ease}
+    .srch-card:active{transform:scale(.96)}
+    .srch-card-img-wrap{width:100%;height:0;padding-bottom:75%;position:relative;overflow:hidden}
+    .srch-card-img-wrap img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center center;display:block}
+    .srch-card-title{font-size:.88rem;font-weight:600;color:var(--white);padding:5px 7px 7px;line-height:1.3;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .srch-empty{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:60px 20px;color:var(--muted)}
+    .srch-empty svg{opacity:.28}.srch-empty p{font-size:.92rem;text-align:center}
+    @keyframes srchCardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 
-    /* 🔥 Sponsor Banner Styles */
-    .home-sponsor-banner {
-      margin: 16px 16px 20px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, 
-        rgba(255, 212, 0, 0.15) 0%, 
-        rgba(255, 179, 87, 0.10) 100%);
-      border: 2px solid rgba(255, 212, 0, 0.35);
-      backdrop-filter: blur(10px);
-      box-shadow: 
-        0 4px 20px rgba(255, 212, 0, 0.2),
-        0 2px 10px rgba(0, 0, 0, 0.3);
-      animation: subtleGlow 3s ease-in-out infinite;
-      transition: all 0.3s ease;
-    }
 
-    .home-sponsor-banner:hover {
-      border-color: rgba(255, 212, 0, 0.5);
-      box-shadow: 
-        0 6px 30px rgba(255, 212, 0, 0.35),
-        0 3px 15px rgba(0, 0, 0, 0.4);
+    /* SPLASH SCREEN */
+    #splash {
+      position: fixed; inset: 0; z-index: 9999;
+      background: #030712;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 1; transition: opacity 0.5s ease;
     }
-
-    @keyframes subtleGlow {
-      0%, 100% { 
-        border-color: rgba(255, 212, 0, 0.35);
-        box-shadow: 
-          0 4px 20px rgba(255, 212, 0, 0.2),
-          0 2px 10px rgba(0, 0, 0, 0.3);
-      }
-      50% { 
-        border-color: rgba(255, 212, 0, 0.6);
-        box-shadow: 
-          0 6px 30px rgba(255, 212, 0, 0.4),
-          0 3px 15px rgba(0, 0, 0, 0.4);
-      }
+    #splash.done { opacity: 0; pointer-events: none; }
+    #splash::before {
+      content:''; position:absolute; inset:0; pointer-events:none; z-index:0;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+      opacity:0.14; animation:spGrain .4s steps(1) infinite;
     }
-
-    .sponsor-banner-content {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+    @keyframes spGrain {
+      0%{transform:translate(0,0)} 25%{transform:translate(-2px,1px)}
+      50%{transform:translate(2px,-1px)} 75%{transform:translate(-1px,2px)} 100%{transform:translate(0,0)}
     }
-
-    .sponsor-icon {
-      font-size: 26px;
-      flex-shrink: 0;
-      animation: bounce 2s ease-in-out infinite;
+    .sp-strip {
+      position:absolute; left:0; right:0; height:46px;
+      background:#080808; overflow:hidden;
+      opacity:0; animation:spFade .5s ease .05s forwards;
     }
-
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
+    .sp-strip.top { top:0; border-bottom:1px solid #181818; }
+    .sp-strip.bot { bottom:0; border-top:1px solid #181818; }
+    @keyframes spFade { to { opacity:1; } }
+    .sp-holes { display:flex; gap:8px; padding:0 8px; animation:spRoll 1.1s linear infinite; }
+    @keyframes spRoll { from{transform:translateX(0)} to{transform:translateX(-52px)} }
+    .sp-hole { width:17px; height:28px; border-radius:4px; background:#030712; border:1.5px solid #1e1e1e; flex-shrink:0; }
+    .sp-scan {
+      position:absolute; left:0; right:0; height:2px; pointer-events:none;
+      background:linear-gradient(90deg,transparent,rgba(212,168,39,.45),transparent);
+      animation:spScanAnim 2.4s ease-in-out .5s infinite;
     }
-
-    .sponsor-info {
-      flex: 1;
-      min-width: 0;
+    @keyframes spScanAnim { 0%{top:46px;opacity:0} 6%{opacity:1} 94%{opacity:1} 100%{top:calc(100% - 46px);opacity:0} }
+    .sp-c { position:absolute; width:26px; height:26px; z-index:2; opacity:0; animation:spCIn .4s ease .9s forwards; }
+    .sp-c.tl { top:60px;  left:16px;  border-top:2px solid #d4a827; border-left:2px solid #d4a827; }
+    .sp-c.tr { top:60px;  right:16px; border-top:2px solid #d4a827; border-right:2px solid #d4a827; }
+    .sp-c.bl { bottom:60px; left:16px;  border-bottom:2px solid #d4a827; border-left:2px solid #d4a827; }
+    .sp-c.br { bottom:60px; right:16px; border-bottom:2px solid #d4a827; border-right:2px solid #d4a827; }
+    @keyframes spCIn { to { opacity:.5; } }
+    .sp-ring-wrap {
+      position:relative; width:162px; height:162px;
+      display:flex; align-items:center; justify-content:center;
+      opacity:0; animation:spPop .65s cubic-bezier(.34,1.56,.64,1) .35s forwards;
     }
-
-    .sponsor-label {
-      font-size: 10px;
-      color: rgba(255, 212, 0, 0.95);
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 3px;
-      display: block;
-      font-family: 'Montserrat', sans-serif;
+    @keyframes spPop { from{opacity:0;transform:scale(.3) rotate(-20deg)} to{opacity:1;transform:scale(1) rotate(0)} }
+    .sp-ring-svg { position:absolute; inset:0; animation:spSpin 9s linear infinite; }
+    @keyframes spSpin { to{transform:rotate(360deg)} }
+    .sp-circle {
+      width:133px; height:133px; border-radius:50%; background:#FFB800;
+      display:flex; align-items:center; justify-content:center;
+      box-shadow:0 0 0 3px rgba(255,184,0,.35),0 0 32px rgba(255,184,0,.6),0 0 75px rgba(255,184,0,.18);
     }
-
-    .sponsor-name {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: #ffffff;
-      font-size: 16px;
-      font-weight: 800;
-      font-family: 'Montserrat', sans-serif;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    .sp-pulse { position:absolute; width:133px; height:133px; border-radius:50%; border:2px solid #FFB800; opacity:0; animation:spPulse 2.2s ease-out 1s infinite; }
+    .sp-pulse:nth-child(2){animation-delay:1.6s} .sp-pulse:nth-child(3){animation-delay:2.2s}
+    @keyframes spPulse { 0%{transform:scale(1);opacity:.6} 100%{transform:scale(2.5);opacity:0} }
+    .sp-clap { transform-origin:left center; animation:spClap .85s ease 1s 2; }
+    @keyframes spClap { 0%{transform:rotate(0)} 28%{transform:rotate(-26deg)} 60%{transform:rotate(0)} 100%{transform:rotate(0)} }
+    .sp-brand { display:flex; flex-direction:column; align-items:center; gap:6px; opacity:0; animation:spRise .55s ease .85s forwards; }
+    @keyframes spRise { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+    .sp-en { font-family:'Bebas Neue',sans-serif; font-size:48px; letter-spacing:7px; color:#f8f4ee; line-height:1; text-shadow:0 0 22px rgba(255,184,0,.45); }
+    .sp-en span { color:#FFB800; }
+    .sp-ur { font-family:'Noto Nastaliq Urdu',serif; font-size:20px; color:rgba(255,255,255,.58); direction:rtl; }
+    .sp-tag { font-family:'Bebas Neue',sans-serif; font-size:11.5px; letter-spacing:3.5px; color:rgba(255,184,0,.48); text-transform:uppercase; opacity:0; animation:spRise .55s ease 1.1s forwards; }
+    .sp-loader {
+  position:absolute;
+  bottom:48px; left:0; right:0;
+  width:100%;
+  display:flex; flex-direction:column; align-items:center; gap:11px;
+  opacity:0; animation:spRise .5s ease 1.3s forwards;
     }
-
-    .sponsor-mini-logo {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      object-fit: cover;
-      border: 2px solid rgba(255, 212, 0, 0.4);
-      box-shadow: 0 2px 10px rgba(255, 212, 0, 0.3);
-    }
-
-    .sponsor-join-btn {
-      padding: 9px 18px;
-      background: linear-gradient(135deg, #ffd400 0%, #ffb347 100%);
-      color: #1a232b;
-      font-size: 13px;
-      font-weight: 800;
-      border-radius: 20px;
-      text-decoration: none;
-      white-space: nowrap;
-      box-shadow: 
-        0 4px 12px rgba(255, 212, 0, 0.4),
-        inset 0 1px 0 rgba(255, 255, 255, 0.3);
-      transition: all 0.2s ease;
-      font-family: 'Montserrat', sans-serif;
-      display: inline-block;
-    }
-
-    .sponsor-join-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 
-        0 6px 20px rgba(255, 212, 0, 0.6),
-        inset 0 1px 0 rgba(255, 255, 255, 0.4);
-      background: linear-gradient(135deg, #ffdb1a 0%, #ffc062 100%);
-    }
-
-    .sponsor-join-btn:active {
-      transform: translateY(0);
-      box-shadow: 
-        0 2px 8px rgba(255, 212, 0, 0.5),
-        inset 0 1px 0 rgba(255, 255, 255, 0.2);
-    }
-
-    /* Mobile responsive for sponsor banner */
-    @media (max-width: 600px) {
-      .home-sponsor-banner {
-        margin: 12px 10px 16px;
-        padding: 11px 12px;
-      }
-      
-      .sponsor-banner-content {
-        gap: 10px;
-      }
-
-      .sponsor-icon {
-        font-size: 22px;
-      }
-      
-      .sponsor-label {
-        font-size: 9px;
-      }
-
-      .sponsor-name {
-        font-size: 14px;
-      }
-
-      .sponsor-mini-logo {
-        width: 24px;
-        height: 24px;
-      }
-      
-      .sponsor-join-btn {
-        padding: 7px 14px;
-        font-size: 11px;
-      }
-    }
-
-    @media (max-width: 400px) {
-      .sponsor-name {
-        font-size: 13px;
-      }
-
-      .sponsor-join-btn {
-        padding: 6px 12px;
-        font-size: 10px;
-      }
-    }
-    /* End Sponsor Banner Styles */
-
-    .schedule-bar {
-      display: flex; align-items: center; overflow-x: auto; gap: 16px;
-      background: #232f3e; border-radius: 9px; box-shadow: 0 1px 8px #0003;
-      padding: 7px 12px; margin: 13px 16px 6px 16px; min-height: 42px;
-    }
-    .schedule-entry {
-      display: flex; align-items: center; gap: 8px;
-      background: #101a24; border-radius: 7px; box-shadow: 0 1px 6px #0003;
-      padding: 4px 11px 4px 6px; font-family: 'Montserrat',sans-serif;
-      font-weight: 500; font-size: 0.96em; color: #ffd700; white-space: nowrap;
-      line-height: 1.25;
-    }
-    .schedule-entry img {
-      width: 27px; height: 27px; object-fit: cover; border-radius: 5px; margin-right: 4px;
-      box-shadow: 0 1px 8px #ffd70026; border: 1.2px solid #ffd70025;
-    }
-    .schedule-entry .title { color:#23c6ed;font-weight:700;margin-right:4px; }
-    .schedule-entry .days { color:#ffe493; margin-left:4px; font-size:0.92em; }
-    .schedule-entry .time { color:#ffd700; font-size:0.97em; margin-left:3px; }
-
-    .new-episodes-section {
-      background: radial-gradient(circle at 34% 36%, #232f3e 74%, #101a24 100%);
-      margin: 28px 0 16px 0; border-radius: 16px;
-      box-shadow: 0 5px 22px #0007, 0 2px 10px #ffd70033; padding: 28px 0 13px 0;
-    }
-    .new-episodes-section h2 {
-      font-family:'Montserrat',sans-serif; font-weight:700; font-size:1.17em;
-      margin:0 0 18px 26px; color:#ffd700; letter-spacing:.07em;
-      text-shadow:0 2px 8px #ffe49344, 0 1px 6px #1930407a; display:flex; align-items:center;
-    }
-    .new-episodes-grid { display:flex; flex-wrap:wrap; gap:18px; justify-content:flex-start; padding:0 24px 14px 24px; min-height:120px; }
-    .episode-card-pro {
-      background: linear-gradient(135deg,#1a232b 85%,#ffd7001b 100%);
-      border-radius:12px; box-shadow:0 3px 18px #0005, 0 1px 7px #ffd70030;
-      width:165px; min-width:110px; max-width:184px; overflow:hidden; display:flex; flex-direction:column; align-items:center; position:relative; transition:box-shadow .2s;
-    }
-    .episode-card-pro:hover { box-shadow:0 8px 32px #ffd70048, 0 4px 26px #212f4055; }
-    .episode-img-pro { width:100%; height:92px; object-fit:cover; border-radius:11px 11px 0 0; box-shadow:0 2px 10px #ffd70016; }
-    .series-title-pro { font-family:'Montserrat',sans-serif; font-weight:600; color:#23c6ed; text-align:center; font-size:1.12em; margin:10px 0 0; letter-spacing:.02em; }
-    .episode-title-pro { color:#ffd700; font-family:'Montserrat',sans-serif; font-weight:800; font-size:1.02em; text-align:center; margin:5px 0 0; letter-spacing:.01em; text-shadow:0 1px 6px #1a232b42; }
-    .new-badge-pro { background:#ffd700; color:#232f3e; font-family:'Montserrat',sans-serif; font-weight:700; font-size:.8em; border-radius:7px; padding:2px 11px; margin-left:8px; box-shadow:0 0 14px #ffd70038; }
-    .watch-btn-pro { margin:14px 0; color:#fff; background:linear-gradient(90deg,#198fff 70%, #ffd700 100%); border-radius:8px; padding:10px 30px; text-decoration:none; font-family:'Montserrat',sans-serif; font-weight:600; font-size:1em; box-shadow:0 1px 9px #198fff22; border:none; transition:background .2s; cursor:pointer; }
-    .watch-btn-pro:hover { background:linear-gradient(90deg,#ffd700 28%,#198fff 100%); color:#1a232b; box-shadow:0 3px 24px #ffd70042; }
-    @media (max-width:600px){
-      .schedule-bar{ margin:7px 4px 5px 4px; padding:6px 3px; gap:7px; min-height:32px; }
-      .schedule-entry{ padding:2px 5px 2px 2px; gap:4px; font-size:0.9em; }
-      .schedule-entry img{ width:17px;height:17px; }
-      .new-episodes-grid{ gap:7px; padding:0 6px 12px 6px; }
-      .episode-card-pro{ width:44vw; min-width:90px; }
-      .episode-img-pro{ height:60px; }
-      .new-episodes-section h2{ margin:7px 0 9px 8px; font-size:1em; }
-    }
+    .sp-track { width:100%; height:3px; background:rgba(255,255,255,.07); border-radius:0; overflow:hidden; }
+    .sp-fill { height:100%; width:0%; background:linear-gradient(90deg,#2D2DE8,#FFB800); border-radius:10px; animation:spLoad 1.8s cubic-bezier(.4,0,.2,1) 1.4s forwards; box-shadow:0 0 8px #FFB800; }
+    @keyframes spLoad { 0%{width:0%} 55%{width:68%} 100%{width:100%} }
+    .sp-dots { display:flex; gap:6px; }
+    .sp-dot { width:5px; height:5px; border-radius:50%; background:rgba(255,255,255,.22); animation:spDot 1.1s ease-in-out 1.4s infinite; }
+    .sp-dot:nth-child(2){animation-delay:1.6s} .sp-dot:nth-child(3){animation-delay:1.85s}
+    @keyframes spDot { 0%,100%{background:rgba(255,255,255,.18);transform:scale(1)} 50%{background:#FFB800;transform:scale(1.55)} }
   </style>
+
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+  <script>
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    OneSignalDeferred.push(async function(OneSignal) {
+      await OneSignal.init({ appId: "ad485861-8839-49e2-bd21-f21c688668f6" });
+    });
+  </script>
   <script defer src="index.js"></script>
 </head>
 <body>
-  <!-- Sidebar -->
-  <div id="sidebar" class="sidebar">
-    <div class="sidebar-header-pro">
-      <span class="sidebar-logo-pro">SmTv Urdu</span>
-      <button id="sidebarClose" class="sidebar-close-btn" aria-label="Close menu">&times;</button>
+
+  <div id="splash">
+
+    <div class="sp-strip top">
+      <div class="sp-holes">
+        <div class="sp-hole"></div><div class="sp-hole"></div><div class="sp-hole"></div>
+        <div class="sp-hole"></div><div class="sp-hole"></div><div class="sp-hole"></div>
+        <div class="sp-hole"></div><div class="sp-hole"></div><div class="sp-hole"></div>
+        <div class="sp-hole"></div><div class="sp-hole"></div><div class="sp-hole"></div>
+        <div class="sp-hole"></div><div class="sp-hole"></div><div class="sp-hole"></div>
+        <div class="sp-hole"></div><div class="sp-hole"></div><div class="sp-hole"></div>
+      </div>
     </div>
-    <nav class="sidebar-menu-pro">
-      <a href="/" class="sidebar-btn-pro">🏠 Home</a>
-      <a href="#" id="sidebarDubbed" class="sidebar-btn-pro">🌐 Dubbed Series</a>
-      <a href="#" id="sidebarSubtitles" class="sidebar-btn-pro">📝 Subtitles Series</a>
-      <a href="https://t.me/smtv_official1" target="_blank" class="sidebar-btn-pro telegram-pro">📢 Telegram Channel</a>
-      <a href="https://whatsapp.com/channel/0029Va9zAvvAYlUNRuzWqh0k" target="_blank" class="sidebar-btn-pro whatsapp-pro">💬 WhatsApp Channel</a>
-    </nav>
-  </div>
-
-  <div id="main-content">
-    <!-- Single header (with Premium button) -->
-    <header id="site-header">
-      <button id="sidebarToggle" aria-label="Open menu">&#9776;</button>
-      <h1 id="mainTitle" style="display:inline-block; font-family:'Montserrat',sans-serif; font-weight:700; color:#fff; margin:0;">SmTv Urdu</h1>
-      <a class="premium-cta" href="/premium" rel="noopener">Premium</a>
-    </header>
-
-    <!-- Search -->
-    <div class="searchbar-container">
-      <span class="search-icon">&#128269;</span>
-      <input type="text" id="search" placeholder="Search SmTv Urdu..." autocomplete="off" aria-label="Search series">
+    <div class="sp-strip bot">
+      <div class="sp-holes">
+        <div class="sp-hole"></div><div class="sp-hole"></div><div class="sp-hole"></div>
+        <div class="sp-hole"></div><div class="sp-hole"></div><div class="sp-hole"></div>
+        <div class="sp-hole"></div><div class="sp-hole"></div><div class="sp-hole"></div>
+        <div class="sp-hole"></div><div class="sp-hole"></div><div class="sp-hole"></div>
+        <div class="sp-hole"></div><div class="sp-hole"></div><div class="sp-hole"></div>
+        <div class="sp-hole"></div><div class="sp-hole"></div><div class="sp-hole"></div>
+      </div>
     </div>
 
-    <!-- 🔥 DYNAMIC Sponsor Banner -->
-    <div class="home-sponsor-banner" id="homeSponsorBanner">
-      <div class="sponsor-banner-content">
-        <div class="sponsor-icon">📢</div>
-        <div class="sponsor-info">
-          <span class="sponsor-label">BROUGHT TO YOU BY</span>
-          <div class="sponsor-name">
-            <img src="sponsor.png" alt="Sponsor Logo" class="sponsor-mini-logo">
-            FX Reall Academy
-          </div>
+    <div class="sp-scan"></div>
+    <div class="sp-c tl"></div><div class="sp-c tr"></div>
+    <div class="sp-c bl"></div><div class="sp-c br"></div>
+
+    <div style="display:flex;flex-direction:column;align-items:center;gap:22px;position:relative;z-index:2;">
+      <div class="sp-ring-wrap">
+        <div class="sp-pulse"></div><div class="sp-pulse"></div><div class="sp-pulse"></div>
+        <svg class="sp-ring-svg" viewBox="0 0 162 162" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="81" cy="81" r="78" stroke="#FFB800" stroke-width="1.5" stroke-dasharray="10 7" stroke-linecap="round" opacity="0.55"/>
+          <circle cx="81" cy="81" r="68" stroke="rgba(255,184,0,0.12)" stroke-width="1"/>
+        </svg>
+        <div class="sp-circle">
+          <svg width="84" height="84" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="12" y="30" width="76" height="52" rx="8" fill="#2D2DE8"/>
+            <polygon points="28,82 20,96 40,82" fill="#2D2DE8"/>
+            <circle cx="35" cy="57" r="6" fill="#FFB800"/>
+            <circle cx="50" cy="57" r="6" fill="#FFB800"/>
+            <circle cx="65" cy="57" r="6" fill="#FFB800"/>
+            <rect x="12" y="18" width="76" height="16" rx="4" fill="#111"/>
+            <g class="sp-clap">
+              <rect x="12" y="12" width="76" height="10" rx="3" fill="#2a2a2a"/>
+              <clipPath id="cp"><rect x="12" y="12" width="76" height="10" rx="3"/></clipPath>
+              <g clip-path="url(#cp)">
+                <rect x="8"  y="8" width="10" height="18" fill="#FFB800" transform="skewX(-20)"/>
+                <rect x="26" y="8" width="10" height="18" fill="#FFB800" transform="skewX(-20)"/>
+                <rect x="44" y="8" width="10" height="18" fill="#FFB800" transform="skewX(-20)"/>
+                <rect x="62" y="8" width="10" height="18" fill="#FFB800" transform="skewX(-20)"/>
+                <rect x="80" y="8" width="10" height="18" fill="#FFB800" transform="skewX(-20)"/>
+              </g>
+            </g>
+          </svg>
         </div>
-        <a href="https://t.me/+OKnw3z4Uq28wYzRk" 
-           target="_blank" 
-           class="sponsor-join-btn"
-           onclick="gtag('event', 'sponsor_click', {'location': 'homepage_banner', 'sponsor': 'fx_academy'});">
-          Start Earning 💰
-        </a>
+      </div>
+
+      <div class="sp-brand">
+        <div class="sp-en">Sm<span>Tv</span> Urdu</div>
+        <div class="sp-ur">اردو ٹی وی</div>
+      </div>
+      <div class="sp-tag">Entertainment · History · Drama · War</div>
+    </div>
+
+    <div class="sp-loader">
+      <div class="sp-track"><div class="sp-fill"></div></div>
+      <div class="sp-dots">
+        <div class="sp-dot"></div><div class="sp-dot"></div><div class="sp-dot"></div>
       </div>
     </div>
 
-    <!-- Filter bar -->
-    <div class="filter-bar" id="dubbed">
-      <div class="primary">
-        <button id="pill-dub" class="pill active" aria-pressed="true">Dubbed</button>
-        <button id="pill-sub" class="pill" aria-pressed="false">Subtitles</button>
-      </div>
-      <div id="sub-langs" class="secondary" aria-label="Subtitle languages">
-        <button class="pill" data-lang="en" aria-pressed="true">English</button>
-        <button class="pill" data-lang="hi" aria-pressed="false">Hindi</button>
-        <button class="pill" data-lang="ur" aria-pressed="false">Urdu</button>
-      </div>
-    </div>
-
-    <!-- Schedule -->
-    <div id="schedule-bar"></div>
-
-    <!-- New Episodes -->
-    <section class="new-episodes-section" aria-label="New Episodes">
-      <h2><span style="margin-right:10px;">✨</span> New Episodes</h2>
-      <div id="new-episodes-grid" class="new-episodes-grid" aria-live="polite"></div>
-    </section>
-
-    <!-- Series grid -->
-    <div id="series-grid" class="series-grid" aria-live="polite"></div>
   </div>
 
-  <!-- 🔥 Dynamic Sponsor Banner Script -->
-  <script>
-  (async function updateSponsorBanner() {
-    try {
-      const response = await fetch('/config.json', { cache: 'no-cache' });
-      if (!response.ok) return;
-      
-      const config = await response.json();
-      const featureConfig = config.redirectionFeatures;
-      
-      const banner = document.getElementById('homeSponsorBanner');
-      if (!banner) return;
+  <div id="sb-backdrop"></div>
 
-      // When shortlink is ON - Show ad space available
-      if (featureConfig.shortlink && !featureConfig.sponsorPopup) {
-        banner.innerHTML = `
-          <div class="sponsor-banner-content">
-            <div class="sponsor-icon">📢</div>
-            <div class="sponsor-info">
-              <span class="sponsor-label">AD SPACE AVAILABLE</span>
-              <div class="sponsor-name">
-                Reach Thousands Daily!
-              </div>
-            </div>
-            <a href="https://t.me/Itz_me_zain1" 
-               target="_blank" 
-               class="sponsor-join-btn"
-               onclick="gtag('event', 'ad_inquiry_click', {'location': 'homepage_banner'});">
-              Contact Us 💬
-            </a>
-          </div>
-        `;
-      }
-      // When sponsor popup is ON - Keep FX Reall Academy (already in HTML)
-      
-    } catch (error) {
-      console.warn('Banner update error:', error);
+  <aside id="sidebar">
+    <div class="sb-head">
+      <span class="sb-logo">SmTv Urdu</span>
+      <button class="sb-close" id="sb-close">✕</button>
+    </div>
+    <nav class="sb-nav">
+  <a href="/" class="sb-btn"><span class="sb-icon">🏠</span> Home</a>
+  <a href="#" id="sb-dubbed" class="sb-btn"><span class="sb-icon">🌐</span> Dubbed Series</a>
+  <a href="#" id="sb-subs" class="sb-btn"><span class="sb-icon">📝</span> Subtitles Series</a>
+  <a href="/privacy-policy.html" class="sb-btn"><span class="sb-icon">🔒</span> Privacy Policy</a>
+    </nav>
+  </aside>
+
+  <header id="site-header">
+    <button class="hdr-hamburger" id="hdr-hamburger">&#9776;</button>
+    <h1 class="hdr-title">SmTv Urdu</h1>
+    <button class="hdr-search-btn" id="hdr-search" aria-label="Search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+  </header>
+
+  <div id="sponsor-banner">
+    <div class="spn-info">
+      <span class="spn-label">Ad Space Available</span>
+      <span class="spn-name">Advertise here — reach thousands of daily viewers</span>
+    </div>
+    <a id="spn-btn" href="mailto:hsga9782@gmail.com" class="spn-btn"
+       onclick="gtag('event','ad_space_click',{location:'homepage_banner'});">Contact Us</a>
+  </div>
+
+  <div id="hero"><div id="hero-slides"></div></div>
+  <div id="hero-dots"></div>
+
+  <div class="section-label">📅 Schedule</div>
+  <div id="schedule-wrap"></div>
+
+
+  <div class="section-label">⭐ Recommended</div>
+  <div id="rec-scroll"></div>
+
+  <div class="filter-bar">
+    <div class="primary">
+      <button id="pill-dub" class="pill active" aria-pressed="true">🌐 Dubbed</button>
+      <button id="pill-sub" class="pill"        aria-pressed="false">📝 Subtitles</button>
+    </div>
+    <div id="sub-langs" class="secondary">
+      <button class="pill" data-lang="en">🇬🇧 English</button>
+      <button class="pill" data-lang="hi">🇮🇳 Hindi</button>
+      <button class="pill" data-lang="ur">🇵🇰 Urdu</button>
+      <button class="pill" data-lang="ar">🇸🇦 Arabic</button>
+      <button class="pill" data-lang="sp">🇪🇸 Spanish</button>
+    </div>
+  </div>
+
+  <div id="series-grid"></div>
+
+  <div id="search-overlay">
+    <div class="srch-top">
+      <div class="srch-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="srch-input" placeholder="Search series..." autocomplete="off">
+        <button id="srch-clear">✕</button>
+      </div>
+      <button id="srch-cancel">Cancel</button>
+    </div>
+    <div id="srch-status"></div>
+    <div id="srch-results"></div>
+  </div>
+
+  <div id="footer-placeholder"></div>
+
+  <!-- SPLASH CONTROLLER: plays once per session -->
+  <script>
+  (function(){
+    var s = document.getElementById('splash');
+    if (!s) return;
+
+    // Already shown in this session -> remove immediately
+    if (document.documentElement.classList.contains('skip-splash')) {
+      s.remove();
+      return;
     }
-  })();
-  </script>
 
-  <!-- 🔥 Watch Now Button Shortlink Handler -->
-  <script>
-  (function setupWatchNowHandlers() {
-    let featureConfig = null;
-    
-    // Load config
-    fetch('/config.json', { cache: 'no-cache' })
-      .then(r => r.ok ? r.json() : null)
-      .then(config => {
-        if (config) featureConfig = config.redirectionFeatures;
-      })
-      .catch(() => {});
+    // Mark as shown so it won't play again until the app/browser session ends
+    try { sessionStorage.setItem('smtvSplashShown', '1'); } catch (e) {}
 
-    // Wait for episodes to load, then attach handlers
-    const checkInterval = setInterval(() => {
-      const watchButtons = document.querySelectorAll('.watch-btn-pro');
-      
-      if (watchButtons.length > 0) {
-        clearInterval(checkInterval);
-        
-        watchButtons.forEach(btn => {
-          // Store original href
-          const originalHref = btn.getAttribute('href');
-          
-          btn.addEventListener('click', async function(e) {
-            // Only intercept if shortlink mode is enabled
-            if (!featureConfig || !featureConfig.shortlink || featureConfig.sponsorPopup) {
-              return; // Let normal link work
-            }
-
-            e.preventDefault();
-            
-            // Extract episode data from URL params
-            try {
-              const url = new URL(originalHref, window.location.origin);
-              const params = new URLSearchParams(url.search);
-              const series = params.get('series');
-              const season = params.get('season');
-              const ep = params.get('ep');
-              const lang = params.get('lang');
-              
-              // Build episode JSON filename
-              let jsonFile = `episode-data/${series}-s${season}`;
-              if (lang && lang !== 'dub') {
-                jsonFile += `-${lang}`;
-              }
-              jsonFile += '.json';
-              
-              console.log('Fetching episode JSON:', jsonFile);
-              
-              // Fetch episode JSON to check for shortlink
-              const response = await fetch(jsonFile);
-              if (!response.ok) {
-                console.log('Episode JSON not found, using default URL');
-                window.location.href = originalHref;
-                return;
-              }
-              
-              const episodes = await response.json();
-              const episode = episodes.find(e => String(e.ep) === String(ep));
-              
-              if (episode && episode.shortlink) {
-                console.log('✅ Shortlink found:', episode.shortlink);
-                
-                if (typeof gtag !== 'undefined') {
-                  gtag('event', 'shortlink_redirect_home', {
-                    'episode': episode.title || 'Episode ' + episode.ep,
-                    'shortlink_url': episode.shortlink
-                  });
-                }
-                
-                window.location.href = episode.shortlink;
-              } else {
-                console.log('No shortlink found, going to episode page');
-                window.location.href = originalHref;
-              }
-              
-            } catch (error) {
-              console.warn('Shortlink check error:', error);
-              window.location.href = originalHref;
-            }
-          });
-        });
-      }
-    }, 100); // Check every 100ms
-    
-    // Stop checking after 5 seconds
-    setTimeout(() => clearInterval(checkInterval), 5000);
+    setTimeout(function(){
+      s.classList.add('done');
+      setTimeout(function(){ s.style.display = 'none'; }, 500);
+    }, 3000);
   })();
   </script>
 
   <script>
-    // Sidebar filter activation logic
-    document.getElementById('sidebarDubbed').addEventListener('click', function(e) {
-      e.preventDefault();
-      document.getElementById('sidebar').classList.remove('open');
-      document.getElementById('pill-dub').click();
-    });
-    document.getElementById('sidebarSubtitles').addEventListener('click', function(e) {
-      e.preventDefault();
-      document.getElementById('sidebar').classList.remove('open');
-      document.getElementById('pill-sub').click();
-    });
+  document.getElementById('sb-dubbed')?.addEventListener('click',e=>{
+    e.preventDefault();
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sb-backdrop').classList.remove('open');
+    document.body.style.overflow='';
+    document.getElementById('pill-dub')?.click();
+  });
+  document.getElementById('sb-subs')?.addEventListener('click',e=>{
+    e.preventDefault();
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sb-backdrop').classList.remove('open');
+    document.body.style.overflow='';
+    document.getElementById('pill-sub')?.click();
+  });
   </script>
-  
-  <!-- Footer Include -->
-<div id="footer-placeholder"></div>
-<script>
-(async function loadFooterAndInit(){
-  // wait until page load completes (helps avoid conflicts)
-  if (document.readyState !== 'complete') {
-    await new Promise(resolve => window.addEventListener('load', resolve, { once: true }));
-  }
-  try {
-    const res = await fetch('/includes/footer.html');
-    if (!res.ok) throw new Error('Footer not found: ' + res.status);
-    const html = await res.text();
-    const ph = document.getElementById('footer-placeholder');
-    ph.innerHTML = html;
 
-    // initialize active logic and click handlers
-    const nav = document.getElementById('smtv-bottom-nav');
-    if(!nav) return;
-    const items = Array.from(nav.querySelectorAll('.nav-item'));
-    function clearActive(){ items.forEach(i=>i.classList.remove('active')); }
+  <script>
+  (async function(){
+    try{
+      const res=await fetch('/includes/footer.html');
+      if(!res.ok)return;
+      document.getElementById('footer-placeholder').innerHTML=await res.text();
+      const nav=document.getElementById('smtv-bottom-nav');
+      if(!nav)return;
+      const items=Array.from(nav.querySelectorAll('.nav-item'));
+      const path=window.location.pathname.toLowerCase();
+      let m=items.find(a=>{const n=(a.dataset.name||'').toLowerCase();return(n==='home'&&(path==='/'||path.includes('index')))||(n&&path.includes(n));});
+      if(!m){const l=localStorage.getItem('smtv_last_nav');if(l)m=items.find(a=>a.dataset.name===l);}
+      m?.classList.add('active');
+      items.forEach(a=>a.addEventListener('click',function(){
+        items.forEach(i=>i.classList.remove('active'));this.classList.add('active');
+        try{localStorage.setItem('smtv_last_nav',this.dataset.name);}catch(e){}
+      },{passive:true}));
+      try{const p=parseInt(getComputedStyle(document.body).paddingBottom)||0;if(p<96)document.body.style.paddingBottom='calc(96px + env(safe-area-inset-bottom))';}catch(e){}
+    }catch(e){}
+  })();
+  </script>
+  <script src="js/episodeNotifier.js" defer></script>
 
-    // match by pathname
-    const path = window.location.pathname.toLowerCase();
-    let matched = items.find(a => {
-      const name = (a.dataset.name||'').toLowerCase();
-      if (name === 'home' && (path === '/' || path.includes('index'))) return true;
-      return name && path.includes(name);
-    });
-
-    // fallback to last clicked
-    if(!matched){
-      const last = localStorage.getItem('smtv_last_nav');
-      if(last) matched = items.find(a => a.dataset.name === last);
-    }
-    if(matched) matched.classList.add('active');
-
-    // click handlers: immediate feedback + fallback navigation
-    items.forEach(a => {
-      a.addEventListener('click', function(e){
-        clearActive();
-        this.classList.add('active');
-        try { localStorage.setItem('smtv_last_nav', this.dataset.name); } catch(e){}
-        const href = this.getAttribute('href');
-        setTimeout(()=> {
-          if (location.pathname.toLowerCase() !== new URL(href, location.origin).pathname.toLowerCase()) {
-            location.href = href;
-          }
-        }, 200);
-      }, { passive: true });
-    });
-
-    // ensure body has enough bottom padding so content not hidden
-    try {
-      const curPad = parseInt(getComputedStyle(document.body).paddingBottom)||0;
-      if(curPad < 96) document.body.style.paddingBottom = 'calc(96px + env(safe-area-inset-bottom))';
-    } catch(e){}
-
-  } catch(err) {
-    console.warn('Footer load/init error:', err);
-  }
-})();
-</script>
 </body>
 </html>
